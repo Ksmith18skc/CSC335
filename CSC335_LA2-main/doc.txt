@@ -1,0 +1,69 @@
+classes
+    Book.java - we implemented this to be immutable since Books are stored in 
+    multiple classes and are returned frequently. We decided all books must have 
+    unique TITLES since the the spec does not state whether this is a feature that should
+    be implemented, and with only a title and author field, it frustrating for both
+    a user and programmer to deal with books of the same title, especially if they 
+    have the same author as well. 
+
+    MyLibrary.java - Only sends String and receives String and Booleans because this 
+    helps to avoid violating encapsulation and prevented us from implementing features 
+    in MyLibrary.java that are not fit for a UI. 
+
+    LibraryController - This class communicates between the model and UI. We implemented
+    it to handle the error checking for invalid user inputs as the model has preconditions
+    but we did not want to handle these in the UI since we should be able to edit the UI
+    without worrying about the model implementation. 
+
+    model classes (AllBooks.java, Ratings.java, ReadBooks.java) - Since the book class
+    is immutable, we implemented these classes to store books in different ways alongside
+    meaningful information, like their rating. This allowed the book class to remain
+    immutable, thus explaining their presence. AllBooks also handles finding a book
+    by String author or name as this is the class responsible for the original storage 
+    of books. 
+
+    The comparator classes are explain in the interface section.
+
+
+Library Classes and Data Structures
+    All of the data structures for storing books are imported from java.util
+    
+    First we used an ArrayList any time we needed to store a list of books. This is
+    because we needed the generic capability of the data structure to actually store a 
+    Book object. Also, we frequently uses methods like .contains and we know the ArrayList
+    likely has a better implementation than we could make ourselves in a timely manner.
+    An ArrayList also allowed us to use the Collections framework sort method. 
+    ArrayLists are also easily copied which allowed us to avoid escaping references 
+    when returning ArrayLists of books. 
+
+    We used an ArrayList to store all the books in AllBooks.java since it did not need
+    to be sorted (we left the controller up to deciding the sorting method in case we 
+    wanted to change it later). In readBooks we used two ArrayLists since 
+    this means getting all read or unread books is as simple as returning one list or the
+    other. 
+
+    The other imported data structure / library class we used was a HashMap in
+    Ratings.java. This allowed us to assign a rating to a book very easily. We figured
+    that a single books rating would also be more commonly looked up than all books with
+    the same rating, so a hashmap makes the more efficient operation. Had we wanted
+    to make the opposite true in terms of efficiency, we would used five ArrayLists.
+
+
+Interface
+    The only interface used was the comparator interface. It was utilized in 
+    TitleFirstComparator and AuthorFirstComparator which compare books by either their
+    title, or their author. We implemented these comparators because the user can get 
+    books by author or by title. Instead of making a poor design decision like using a 
+    Boolean flag, these comparators allowed us to pass the different comparators to 
+    Collections.sort depending on the user's desired method of sorting. We also needed
+    the comparators for sorting the results of a get rating and get read/unread search
+    
+
+Design Pattern
+    Overall, we went with a relaxed MVC design pattern when creating our classes.
+    The model is MyLibrary.java, the controller is LibraryController.java, and the model 
+    consists of Book.java, AllBooks.java, Ratings.java, and ReadBooks.java. We separated
+    the model into different classes because, while they all store books, they use 
+    different data structures and organization which made their separation meaningful.
+    This separation allowed a distinction between the UI, the library organization, 
+    and the implementation of book storage.

@@ -1,0 +1,43 @@
+1. Fix the controller to only return strings. No print statements inside the controller.
+
+
+GUI
+1. Header
+    Contains a search button, add book, rate, get books, suggest read, add books
+
+    search
+    - Two text fields and one search button
+
+    add book
+    - Field for title, author, read, rating (optional). If blank rating field then leave unrated
+    meaning allow empty field on rating only, not the others. Error if empty
+
+    - rate
+        Rate text field and a rating field. Should use some type of integer selection so
+        there is only values 1 through five. 
+
+    - get books
+        Either title, author, or read status. 
+        Search by ... and then a button for title, or author, or rating.
+        Then after you click one of the three a text field pops up with a search button
+
+    - suggest read
+        - Just returns a random books. Super easy
+
+    add books
+        - One text field for file name. There might be swing option to actaully browse 
+        files on the local machine so we should use that if possible. 
+        - Might need a new method 
+
+Unit testing
+- Lets do a different file for every class 
+- 
+
+Before the weekend lets fixthe controller to only return strings
+Write unit testing for ratings, title first comparator, author first comparators, allbooks,
+book, and readBooks.java. 
+
+    Steven
+    - Comparator, allbooks, and book.
+
+    Kory got the rest - ratings, readbooks, and fix the controller

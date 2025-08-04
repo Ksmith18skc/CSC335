@@ -1,0 +1,93 @@
+* Null checking
+* No case sensitivity. Always use to lower case when comparing strings
+* If a precondtion exists in one class, then it is up to the class
+that uses that method to meet the pre condtion. So, if our reating Class
+has the precoditnion of interger 0 through 5, then it is up to our contoller
+class to make sure the integer is - through 5
+* NO EMPTY STRINGS
+
+Kory
+    Book Class
+    UI - MyLibrary.java
+    Read Unread
+    Ratings
+
+
+Steven
+    Comparator Classes
+    All books class
+    Controller
+    
+
+
+Book Class
+    Has to be immutable, meaning it only has author and book title
+    Make sure you declare it final
+
+But books have ratings which are mutable
+
+Ratings class. 
+    Add a new book with a rating
+    Change a rating by book
+    Get a rating by a book 
+
+    @pre that rating value is integer 0 through 5
+
+    Once 
+
+    Store each book object in a hashmap with the value as the rating
+    Some type of assertion with java doc 
+
+    Sticking with a hash map here since we want to get a rating no matter 
+    what type of search. Hsahmap makes this very quick. 
+    On the other hand, getting all books by rating involves looping 
+    through each element but this is still only O(n)
+
+    0 means unrated. This occurs if the user says unread, because then we will
+    not even ask for rating. Or, if reading in from file, this means every book 
+    will be unread. 
+
+    When searching for books by rating, our message will them how they can search 
+    for unrated books. 
+
+    Using integers 0 through 5 is acceptable because the hashmap never leaves the ratings
+    class, only the immutable book objects., Those integers can only be edited inside the hashmap
+
+
+Read Unread Class 
+    Two array lists. One for read books and one for unread books
+
+    Add a new book to the read list using the book object. Not finding the book object inside 
+        this class. This means removing it from the unread list and adding to the read list
+        Don't add a book twice
+
+    markAsRead(book)
+        KNow that this book exists and needs to be added to the read arraylist
+        Check if unread.ctonains(book). If yes, (unread.remove()book)
+        If not read.contains(book), read.add(book)
+
+    Suggest Book
+        Get random int of 0 to unread size and return that index
+
+
+    If returning a list, either read or unread, return a copy of that list, not a reference to the actual
+    list inside the readBooks class
+
+AuthorComparator.java
+    get author from both book objects
+    author is just a stinrg
+    call String.compareTo() 
+
+TitleComparator.java
+    get the title from both book objects
+
+AllBooks.java
+    Array list containing every book object created
+    Takes a book object
+    This class handles searching by title and by author
+    getBookByTitle
+    getBookByAuthor
+    addBook
+
+
+
